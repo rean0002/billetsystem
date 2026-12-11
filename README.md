@@ -25,6 +25,10 @@ I dag bestiller man billet til messen ved at sende en mail, får et kontonummer 
 | Betaling | Bankoverførsel/MobilePay med betalingsinfo; Stripe Checkout er planlagt |
 | Mail | Spring Mail (SMTP); Mailpit under udvikling |
 
+## Udviklet med AI
+
+Projektet er udviklet i samarbejde med AI-værktøjer, primært [Claude Code](https://claude.com/claude-code). Jeg har stået for idé, krav og beslutninger, og AI-værktøjerne har hjulpet med at planlægge, skrive, teste og gennemgå koden.
+
 ## Hvad der virker nu
 
 - Bestillingsside på http://localhost:8081, hvor man tilføjer deltagere, vælger billettype, ser totalen og bestiller. Fejl fra serveren vises ved det felt, de hører til
