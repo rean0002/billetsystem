@@ -6,6 +6,16 @@ Billetbestilling og adminsystem til events med siddepladser, fx messer og worksh
 >
 > Dette er et hobbyprojekt.
 
+## Skærmbilleder
+
+Skærmbillederne er fra en demo med opdigtede events, navne og bestillinger.
+
+| Bestillingsside | Adminoverblik |
+|---|---|
+| ![Bestillingsside med eventvalg, deltagere og opsummering](docs/screenshots/bestilling.jpg) | ![Overblik med nøgletal og graf over bestilte billetter](docs/screenshots/overblik.jpg) |
+| **Bestillinger** | **Pladsønsker** |
+| ![Liste over bestillinger med status og filtre](docs/screenshots/bestillinger.jpg) | ![Grupper af deltagere, der vil sidde sammen](docs/screenshots/borde.jpg) |
+
 ## Baggrund
 
 I dag bestiller man billet til messen ved at sende en mail, får et kontonummer tilbage og betaler med bankoverførsel. Det giver meget manuelt arbejde for arrangørerne. Projektet skal erstatte det med:
@@ -24,6 +34,14 @@ I dag bestiller man billet til messen ved at sende en mail, får et kontonummer 
 | Frontend | HTML, CSS og JavaScript uden framework (serveres af Spring Boot fra `src/main/resources/static`) |
 | Betaling | Bankoverførsel/MobilePay med betalingsinfo; Stripe Checkout er planlagt |
 | Mail | Spring Mail (SMTP); Mailpit under udvikling |
+
+## Hvad jeg lærte
+
+- **Penge som heltal.** Alle beløb gemmes i øre som heltal (29500 = 295,00 kr.), så der aldrig opstår afrundingsfejl. Prisen beregnes kun på serveren, så den ikke kan snydes fra browseren.
+- **Samtidighed.** To personer kan bestille de sidste pladser på samme tid. Med en rækkelås i databasen (`SELECT ... FOR UPDATE`) bliver kapaciteten tjekket én ad gangen, så eventet ikke bliver overbooket.
+- **Sikkerhed fra start.** Alt er lukket som udgangspunkt, og kun bestillingssiden er offentlig. Adminsiden kræver login via Clerk, og serveren tjekker selv tokenet (JWT) og rollen.
+- **Databaseændringer i drift.** Når systemet først har rigtige data, kan man ikke bare slette databasen. Derfor har hver ændring sin egen migration, som kan køres flere gange uden at gå i stykker.
+- **At bygge til en rigtig bruger.** Kravene kom fra arrangørernes hverdag, fx at grupper skal kunne sidde sammen, og at de skal kunne markere bankoverførsler som betalt. Det lærte mig at spørge ind og bygge det enkleste, der løser problemet.
 
 ## Udviklet med AI
 
